@@ -1,0 +1,16 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug Nivara",
+      "type": "msedge",
+      "request": "launch",
+      "url": "https://api.rocketride.ai:443/?appid=local.nivara&rrdev=1",
+      "webRoot": "${workspaceFolder}/apps/nivara-ui",
+      "sourceMapPathOverrides": {
+        "webpack:///./*": "${workspaceFolder}/apps/nivara-ui/*",
+        "webpack:///*": "*"
+      }
+    }
+  ]
+}

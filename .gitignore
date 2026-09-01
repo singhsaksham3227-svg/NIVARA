@@ -1,0 +1,9 @@
+.rocketride/
+.env
+.env.*
+!.env.example
+*.env.local
+
+# Dependencies and build output (machine-generated)
+**/node_modules/
+**/dist/

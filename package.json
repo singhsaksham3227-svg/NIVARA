@@ -1,0 +1,11 @@
+{
+  "name": "claimlens-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm run dev --prefix apps/claimlens",
+    "build": "npm run build --prefix apps/claimlens",
+    "typecheck": "npm run typecheck --prefix apps/claimlens",
+    "preview": "npm run preview --prefix apps/claimlens"
+  }
+}
