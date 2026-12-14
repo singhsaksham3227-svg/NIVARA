@@ -1,0 +1,21 @@
+return_id,order_id,order_item_id,product_id,return_date,quantity_returned,refund_amount,return_reason,return_status,classification,audit_reason,notes
+RET-ORPHAN-0001,ORD-ORPHAN-FAKE-1,ITM-ORPHAN-0001,PRD-ORPH-002,2025-08-20,3,89.99,Arrived Damaged,Rejected,ORPHAN_RETURN,UNMATCHED_ORDER_ID,ORPHAN_EXCEPTION: No matching order line found in system.
+RET-ORPHAN-0002,ORD-11750,,PRD-ORPH-003,2025-08-20,1,89.99,Incompatible with Existing Setup,Rejected,ORPHAN_RETURN,MISSING_ORDER_ITEM_ID,ORPHAN_EXCEPTION: No matching order line found in system.
+RET-ORPHAN-0003,ORD-11422,ITM-ORPHAN-0003,PRD-ORPH-001,2025-08-20,3,89.99,Incompatible with Existing Setup,Rejected,ORPHAN_RETURN,UNMATCHED_ORDER_ITEM_ID,ORPHAN_EXCEPTION: No matching order line found in system.
+RET-ORPHAN-0004,ORD-ORPHAN-FAKE-4,ITM-ORPHAN-0004,PRD-ORPH-002,2025-08-20,2,89.99,Missing Parts or Accessories,Rejected,ORPHAN_RETURN,UNMATCHED_ORDER_ID,ORPHAN_EXCEPTION: No matching order line found in system.
+RET-ORPHAN-0005,ORD-11425,,PRD-ORPH-003,2025-08-20,2,89.99,Incompatible with Existing Setup,Rejected,ORPHAN_RETURN,MISSING_ORDER_ITEM_ID,ORPHAN_EXCEPTION: No matching order line found in system.
+RET-ORPHAN-0006,ORD-11604,ITM-ORPHAN-0006,PRD-ORPH-001,2025-08-20,1,89.99,Defective Component,Rejected,ORPHAN_RETURN,UNMATCHED_ORDER_ITEM_ID,ORPHAN_EXCEPTION: No matching order line found in system.
+RET-ORPHAN-0007,ORD-ORPHAN-FAKE-7,ITM-ORPHAN-0007,PRD-ORPH-002,2025-08-20,2,89.99,Defective Component,Rejected,ORPHAN_RETURN,UNMATCHED_ORDER_ID,ORPHAN_EXCEPTION: No matching order line found in system.
+RET-ORPHAN-0008,ORD-10969,,PRD-ORPH-003,2025-08-20,2,89.99,Performance Not as Expected,Rejected,ORPHAN_RETURN,MISSING_ORDER_ITEM_ID,ORPHAN_EXCEPTION: No matching order line found in system.
+RET-ORPHAN-0009,ORD-11135,ITM-ORPHAN-0009,PRD-ORPH-001,2025-08-20,3,89.99,Incompatible with Existing Setup,Rejected,ORPHAN_RETURN,UNMATCHED_ORDER_ITEM_ID,ORPHAN_EXCEPTION: No matching order line found in system.
+RET-ORPHAN-0010,ORD-ORPHAN-FAKE-10,ITM-ORPHAN-0010,PRD-ORPH-002,2025-08-20,3,89.99,Incompatible with Existing Setup,Rejected,ORPHAN_RETURN,UNMATCHED_ORDER_ID,ORPHAN_EXCEPTION: No matching order line found in system.
+RET-ORPHAN-0011,ORD-11443,,PRD-ORPH-003,2025-08-20,2,89.99,Performance Not as Expected,Rejected,ORPHAN_RETURN,MISSING_ORDER_ITEM_ID,ORPHAN_EXCEPTION: No matching order line found in system.
+RET-ORPHAN-0012,ORD-10633,ITM-ORPHAN-0012,PRD-ORPH-001,2025-08-20,1,89.99,Incompatible with Existing Setup,Rejected,ORPHAN_RETURN,UNMATCHED_ORDER_ITEM_ID,ORPHAN_EXCEPTION: No matching order line found in system.
+RET-ORPHAN-0013,ORD-ORPHAN-FAKE-13,ITM-ORPHAN-0013,PRD-ORPH-002,2025-08-20,1,89.99,Arrived Damaged,Rejected,ORPHAN_RETURN,UNMATCHED_ORDER_ID,ORPHAN_EXCEPTION: No matching order line found in system.
+RET-ORPHAN-0014,ORD-10723,,PRD-ORPH-003,2025-08-20,2,89.99,Incompatible with Existing Setup,Rejected,ORPHAN_RETURN,MISSING_ORDER_ITEM_ID,ORPHAN_EXCEPTION: No matching order line found in system.
+RET-ORPHAN-0015,ORD-10864,ITM-ORPHAN-0015,PRD-ORPH-001,2025-08-20,1,89.99,Incompatible with Existing Setup,Rejected,ORPHAN_RETURN,UNMATCHED_ORDER_ITEM_ID,ORPHAN_EXCEPTION: No matching order line found in system.
+RET-ORPHAN-0016,ORD-ORPHAN-FAKE-16,ITM-ORPHAN-0016,PRD-ORPH-002,2025-08-20,2,89.99,Defective Component,Rejected,ORPHAN_RETURN,UNMATCHED_ORDER_ID,ORPHAN_EXCEPTION: No matching order line found in system.
+RET-ORPHAN-0017,ORD-11057,,PRD-ORPH-003,2025-08-20,3,89.99,Incompatible with Existing Setup,Rejected,ORPHAN_RETURN,MISSING_ORDER_ITEM_ID,ORPHAN_EXCEPTION: No matching order line found in system.
+RET-ORPHAN-0018,ORD-10297,ITM-ORPHAN-0018,PRD-ORPH-001,2025-08-20,1,89.99,Defective Component,Rejected,ORPHAN_RETURN,UNMATCHED_ORDER_ITEM_ID,ORPHAN_EXCEPTION: No matching order line found in system.
+RET-ORPHAN-0019,ORD-ORPHAN-FAKE-19,ITM-ORPHAN-0019,PRD-ORPH-002,2025-08-20,1,89.99,Incompatible with Existing Setup,Rejected,ORPHAN_RETURN,UNMATCHED_ORDER_ID,ORPHAN_EXCEPTION: No matching order line found in system.
+RET-ORPHAN-0020,ORD-11950,,PRD-ORPH-003,2025-08-20,1,89.99,Defective Component,Rejected,ORPHAN_RETURN,MISSING_ORDER_ITEM_ID,ORPHAN_EXCEPTION: No matching order line found in system.

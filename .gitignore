@@ -7,3 +7,15 @@
 # Dependencies and build output (machine-generated)
 **/node_modules/
 **/dist/
+*.tsbuildinfo
+
+# Python virtual environments and bytecode
+**/.venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Logs and OS metadata
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,21 @@
+product_id,product_name,category,total_orders_count,total_order_items,total_quantity_ordered,returned_orders_count,total_quantity_returned,total_gross_sales_usd,total_refund_amount_usd,top_return_reason,quantity_return_rate_pct,order_return_incidence_pct,refund_rate_pct
+PRD-001,Apex Pro Noise-Cancelling Headphones,Audio & Accessories,203,203,500,43,85,99995.0,16999.15,Wrong Item Shipped,17.0,21.18,17.0
+PRD-002,AeroFlow Ergonomic Mesh Chair,Furniture & Office,137,137,350,21,28,122325.0,9786.0,Missing Parts or Accessories,8.0,15.33,8.0
+PRD-003,UltraVision 4K OLED Smart Monitor,Computing & Displays,160,160,400,36,72,279600.0,50328.0,Customer Remorse / Not Needed,18.0,22.5,18.0
+PRD-004,HydroPeak Thermal Travel Flask,Kitchen & Outdoor,333,333,800,22,32,27992.0,1119.68,Wrong Item Shipped,4.0,6.61,4.0
+PRD-005,SwiftCharge 100W GaN Charging Station,Mobile Accessories,238,238,600,33,66,35970.0,3956.7,Arrived Damaged,11.0,13.87,11.0
+PRD-006,Veloce Mechanical Gaming Keyboard,Computing & Displays,268,281,660,18,29,85793.4,3769.71,Incompatible with Existing Setup,4.39,6.72,4.39
+PRD-007,AuraGlow Smart LED Desk Lamp,Furniture & Office,245,260,615,20,28,30743.85,1399.72,Arrived Damaged,4.55,8.16,4.55
+PRD-008,PulseFit Pro Fitness Smartwatch,Audio & Accessories,239,244,584,16,24,92856.0,3816.0,Missing Parts or Accessories,4.11,6.69,4.11
+PRD-009,PureBrew Espresso & Drip Coffee Machine,Kitchen & Outdoor,251,267,642,21,27,186173.58,7829.73,Incompatible with Existing Setup,4.21,8.37,4.21
+PRD-010,MagnaGrip Magnetic Wireless PowerBank,Mobile Accessories,237,247,633,18,26,26902.5,1105.0,Customer Remorse / Not Needed,4.11,7.59,4.11
+PRD-011,AeroSound Wireless Earbuds Sport,Audio & Accessories,232,236,567,16,23,45354.33,1839.77,Defective Component,4.06,6.9,4.06
+PRD-012,ErgoRest Memory Foam Seat Cushion,Furniture & Office,269,279,714,18,27,28524.3,1078.65,Missing Parts or Accessories,3.78,6.69,3.78
+PRD-013,NovaBeam HD Portable Projector,Computing & Displays,220,229,544,14,23,135456.0,5727.0,Incompatible with Existing Setup,4.23,6.36,4.23
+PRD-014,TitanGrip Stainless Steel Cookware Set,Kitchen & Outdoor,232,239,599,14,24,119500.5,4788.0,Performance Not as Expected,4.01,6.03,4.01
+PRD-015,ArmorShield Rugged Phone Case & Stand,Mobile Accessories,263,273,635,21,27,15868.65,674.73,Defective Component,4.25,7.98,4.25
+PRD-016,Zenith Noise-Isolating Studio Mic,Audio & Accessories,223,237,592,18,23,70448.0,2737.0,Defective Component,3.89,8.07,3.89
+PRD-017,OmniDesk Electric Standing Desk Converter,Furniture & Office,269,281,702,17,29,160758.0,6641.0,Missing Parts or Accessories,4.13,6.32,4.13
+PRD-018,VividPixel 1080p Streaming Webcam,Computing & Displays,248,255,652,14,25,45633.48,1749.75,Missing Parts or Accessories,3.83,5.65,3.83
+PRD-019,ChefPrecision Digital Kitchen Scale,Kitchen & Outdoor,273,283,628,19,28,18808.6,838.6,Defective Component,4.46,6.96,4.46
+PRD-020,SpeedSync USB-C Braided Cable 3-Pack,Mobile Accessories,253,264,628,19,27,12553.72,539.73,Wrong Item Shipped,4.3,7.51,4.3

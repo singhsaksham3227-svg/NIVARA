@@ -1,0 +1,216 @@
+{
+  "kpis": {
+    "total_orders": 2800,
+    "total_order_items": 4946,
+    "total_units_ordered": 12045,
+    "total_valid_units_returned": 673,
+    "overall_quantity_return_rate_pct": 5.59,
+    "orders_with_valid_returns": 368,
+    "order_return_incidence_pct": 13.14,
+    "total_gross_sales_usd": 1641256.91,
+    "total_valid_refund_amount_usd": 126723.92,
+    "overall_refund_rate_pct": 7.72
+  },
+  "anomaly_summary": {
+    "orphan_returns_count": 20,
+    "duplicate_returns_count": 8,
+    "excess_returns_count": 15,
+    "invalid_returns_count": 0
+  },
+  "benchmark_products": [
+    {
+      "product_id": "PRD-001",
+      "product_name": "Apex Pro Noise-Cancelling Headphones",
+      "category": "Audio & Accessories",
+      "total_orders_count": 203,
+      "total_order_items": 203,
+      "total_quantity_ordered": 500,
+      "returned_orders_count": 43,
+      "total_quantity_returned": 85,
+      "total_gross_sales_usd": 99995.0,
+      "total_refund_amount_usd": 16999.15,
+      "top_return_reason": "Wrong Item Shipped",
+      "quantity_return_rate_pct": 17.0,
+      "order_return_incidence_pct": 21.18,
+      "refund_rate_pct": 17.0
+    },
+    {
+      "product_id": "PRD-002",
+      "product_name": "AeroFlow Ergonomic Mesh Chair",
+      "category": "Furniture & Office",
+      "total_orders_count": 137,
+      "total_order_items": 137,
+      "total_quantity_ordered": 350,
+      "returned_orders_count": 21,
+      "total_quantity_returned": 28,
+      "total_gross_sales_usd": 122325.0,
+      "total_refund_amount_usd": 9786.0,
+      "top_return_reason": "Missing Parts or Accessories",
+      "quantity_return_rate_pct": 8.0,
+      "order_return_incidence_pct": 15.33,
+      "refund_rate_pct": 8.0
+    },
+    {
+      "product_id": "PRD-003",
+      "product_name": "UltraVision 4K OLED Smart Monitor",
+      "category": "Computing & Displays",
+      "total_orders_count": 160,
+      "total_order_items": 160,
+      "total_quantity_ordered": 400,
+      "returned_orders_count": 36,
+      "total_quantity_returned": 72,
+      "total_gross_sales_usd": 279600.0,
+      "total_refund_amount_usd": 50328.0,
+      "top_return_reason": "Customer Remorse / Not Needed",
+      "quantity_return_rate_pct": 18.0,
+      "order_return_incidence_pct": 22.5,
+      "refund_rate_pct": 18.0
+    },
+    {
+      "product_id": "PRD-004",
+      "product_name": "HydroPeak Thermal Travel Flask",
+      "category": "Kitchen & Outdoor",
+      "total_orders_count": 333,
+      "total_order_items": 333,
+      "total_quantity_ordered": 800,
+      "returned_orders_count": 22,
+      "total_quantity_returned": 32,
+      "total_gross_sales_usd": 27992.0,
+      "total_refund_amount_usd": 1119.68,
+      "top_return_reason": "Wrong Item Shipped",
+      "quantity_return_rate_pct": 4.0,
+      "order_return_incidence_pct": 6.61,
+      "refund_rate_pct": 4.0
+    },
+    {
+      "product_id": "PRD-005",
+      "product_name": "SwiftCharge 100W GaN Charging Station",
+      "category": "Mobile Accessories",
+      "total_orders_count": 238,
+      "total_order_items": 238,
+      "total_quantity_ordered": 600,
+      "returned_orders_count": 33,
+      "total_quantity_returned": 66,
+      "total_gross_sales_usd": 35970.0,
+      "total_refund_amount_usd": 3956.7,
+      "top_return_reason": "Arrived Damaged",
+      "quantity_return_rate_pct": 11.0,
+      "order_return_incidence_pct": 13.87,
+      "refund_rate_pct": 11.0
+    }
+  ],
+  "category_return_rates": [
+    {
+      "category": "Audio & Accessories",
+      "total_products": 4,
+      "total_orders_count": 830,
+      "total_quantity_ordered": 2243,
+      "returned_orders_count": 90,
+      "total_quantity_returned": 155,
+      "total_gross_sales_usd": 308653.33,
+      "total_refund_amount_usd": 25391.92,
+      "quantity_return_rate_pct": 6.91,
+      "order_return_incidence_pct": 10.84,
+      "refund_rate_pct": 8.23
+    },
+    {
+      "category": "Computing & Displays",
+      "total_products": 4,
+      "total_orders_count": 826,
+      "total_quantity_ordered": 2256,
+      "returned_orders_count": 80,
+      "total_quantity_returned": 149,
+      "total_gross_sales_usd": 546482.88,
+      "total_refund_amount_usd": 61574.46,
+      "quantity_return_rate_pct": 6.6,
+      "order_return_incidence_pct": 9.69,
+      "refund_rate_pct": 11.27
+    },
+    {
+      "category": "Mobile Accessories",
+      "total_products": 4,
+      "total_orders_count": 915,
+      "total_quantity_ordered": 2496,
+      "returned_orders_count": 91,
+      "total_quantity_returned": 146,
+      "total_gross_sales_usd": 91294.87,
+      "total_refund_amount_usd": 6276.16,
+      "quantity_return_rate_pct": 5.85,
+      "order_return_incidence_pct": 9.95,
+      "refund_rate_pct": 6.87
+    },
+    {
+      "category": "Furniture & Office",
+      "total_products": 4,
+      "total_orders_count": 833,
+      "total_quantity_ordered": 2381,
+      "returned_orders_count": 73,
+      "total_quantity_returned": 112,
+      "total_gross_sales_usd": 342351.15,
+      "total_refund_amount_usd": 18905.37,
+      "quantity_return_rate_pct": 4.7,
+      "order_return_incidence_pct": 8.76,
+      "refund_rate_pct": 5.52
+    },
+    {
+      "category": "Kitchen & Outdoor",
+      "total_products": 4,
+      "total_orders_count": 1013,
+      "total_quantity_ordered": 2669,
+      "returned_orders_count": 76,
+      "total_quantity_returned": 111,
+      "total_gross_sales_usd": 352474.68,
+      "total_refund_amount_usd": 14576.01,
+      "quantity_return_rate_pct": 4.16,
+      "order_return_incidence_pct": 7.5,
+      "refund_rate_pct": 4.14
+    }
+  ],
+  "top_5_return_reasons": [
+    {
+      "rank": 1,
+      "return_reason": "Wrong Item Shipped",
+      "return_event_count": 74,
+      "total_units_returned": 104,
+      "total_refund_amount_usd": 18395.08,
+      "share_of_return_events_pct": 16.55,
+      "share_of_returned_units_pct": 15.45
+    },
+    {
+      "rank": 2,
+      "return_reason": "Missing Parts or Accessories",
+      "return_event_count": 65,
+      "total_units_returned": 102,
+      "total_refund_amount_usd": 20551.64,
+      "share_of_return_events_pct": 14.54,
+      "share_of_returned_units_pct": 15.16
+    },
+    {
+      "rank": 3,
+      "return_reason": "Defective Component",
+      "return_event_count": 65,
+      "total_units_returned": 100,
+      "total_refund_amount_usd": 14980.36,
+      "share_of_return_events_pct": 14.54,
+      "share_of_returned_units_pct": 14.86
+    },
+    {
+      "rank": 4,
+      "return_reason": "Incompatible with Existing Setup",
+      "return_event_count": 69,
+      "total_units_returned": 96,
+      "total_refund_amount_usd": 16818.29,
+      "share_of_return_events_pct": 15.44,
+      "share_of_returned_units_pct": 14.26
+    },
+    {
+      "rank": 5,
+      "return_reason": "Arrived Damaged",
+      "return_event_count": 67,
+      "total_units_returned": 96,
+      "total_refund_amount_usd": 19193.72,
+      "share_of_return_events_pct": 14.99,
+      "share_of_returned_units_pct": 14.26
+    }
+  ]
+}

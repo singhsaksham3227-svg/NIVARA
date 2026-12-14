@@ -104,7 +104,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         {/* KPI 1: Claims Processed */}
         <div className="kpi-card">
           <div className="kpi-title">Claims Processed</div>
-          <div className="kpi-value">{kpis.totalClaims}</div>
+          <div className="kpi-value num">{kpis.totalClaims}</div>
           <div className="kpi-subtitle">
             <span style={{ color: 'var(--success)', fontWeight: 600 }}>+12.4%</span> this month
           </div>
@@ -113,7 +113,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         {/* KPI 2: Auto-Decision Rate */}
         <div className="kpi-card">
           <div className="kpi-title">Auto-Decision Rate</div>
-          <div className="kpi-value">{kpis.automatedPercentage}%</div>
+          <div className="kpi-value num">{kpis.automatedPercentage}%</div>
           <div className="kpi-subtitle">
             Target <span style={{ fontWeight: 600 }}>80.0%</span>
           </div>
@@ -122,7 +122,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         {/* KPI 3: Human Review */}
         <div className="kpi-card">
           <div className="kpi-title">Human Review</div>
-          <div className="kpi-value">{kpis.humanReviewCount}</div>
+          <div className="kpi-value num">{kpis.humanReviewCount}</div>
           <div className="kpi-subtitle">
             <span style={{ color: kpis.humanReviewCount > 0 ? 'var(--warning)' : 'var(--text-muted)', fontWeight: 600 }}>
               {((kpis.humanReviewCount / (kpis.totalClaims || 1)) * 100).toFixed(1)}%
@@ -134,21 +134,21 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         {/* KPI 4: Avg Processing Time */}
         <div className="kpi-card">
           <div className="kpi-title">Avg Processing</div>
-          <div className="kpi-value">{kpis.avgProcessingTimeSeconds}s</div>
+          <div className="kpi-value num">{kpis.avgProcessingTimeSeconds}s</div>
           <div className="kpi-subtitle">Evidence to decision</div>
         </div>
 
         {/* KPI 5: AI Cost / Claim */}
         <div className="kpi-card">
           <div className="kpi-title">AI Cost / Claim</div>
-          <div className="kpi-value">${kpis.estimatedAiCostUsd}</div>
+          <div className="kpi-value num">${kpis.estimatedAiCostUsd}</div>
           <div className="kpi-subtitle">Inference tokens</div>
         </div>
 
         {/* KPI 6: Defect Alerts */}
         <div className="kpi-card">
           <div className="kpi-title">Defect Alerts</div>
-          <div className="kpi-value" style={{ color: alerts.length > 0 ? 'var(--critical)' : 'var(--text-primary)' }}>
+          <div className="kpi-value num" style={{ color: alerts.length > 0 ? 'var(--critical)' : 'var(--text-primary)' }}>
             {alerts.length}
           </div>
           <div className="kpi-subtitle">
@@ -160,7 +160,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       </div>
 
       {/* ROW 1: Decision Distribution + Active Alerts */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr', gap: '20px' }}>
+      <div className="warranty-split-grid">
         {/* Left: Decision Distribution */}
         <div className="card">
           <div className="card-header">
@@ -172,24 +172,24 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             <div
               style={{
                 height: '10px',
-                borderRadius: '5px',
+                borderRadius: '999px',
                 display: 'flex',
                 overflow: 'hidden',
                 backgroundColor: 'var(--surface-subtle)',
               }}
             >
-              <div style={{ width: `${(kpis.breakdown.repair / (totalDecisions || 1)) * 100}%`, backgroundColor: 'var(--primary)' }} title="Repair" />
-              <div style={{ width: `${(kpis.breakdown.replace / (totalDecisions || 1)) * 100}%`, backgroundColor: 'var(--success)' }} title="Replace" />
-              <div style={{ width: `${(kpis.breakdown.refund / (totalDecisions || 1)) * 100}%`, backgroundColor: 'var(--warning)' }} title="Refund" />
-              <div style={{ width: `${(kpis.breakdown.deny / (totalDecisions || 1)) * 100}%`, backgroundColor: 'var(--danger)' }} title="Deny" />
-              <div style={{ width: `${(kpis.breakdown.requestInfo / (totalDecisions || 1)) * 100}%`, backgroundColor: '#94A3B8' }} title="Request Info" />
+              <div style={{ width: `${(kpis.breakdown.repair / (totalDecisions || 1)) * 100}%`, backgroundColor: 'var(--chart-blue)' }} title="Repair" />
+              <div style={{ width: `${(kpis.breakdown.replace / (totalDecisions || 1)) * 100}%`, backgroundColor: 'var(--chart-teal)' }} title="Replace" />
+              <div style={{ width: `${(kpis.breakdown.refund / (totalDecisions || 1)) * 100}%`, backgroundColor: 'var(--chart-amber)' }} title="Refund" />
+              <div style={{ width: `${(kpis.breakdown.deny / (totalDecisions || 1)) * 100}%`, backgroundColor: 'var(--chart-rose)' }} title="Deny" />
+              <div style={{ width: `${(kpis.breakdown.requestInfo / (totalDecisions || 1)) * 100}%`, backgroundColor: 'var(--chart-slate)' }} title="Request Info" />
             </div>
 
             {/* Metrics Breakdown Grid */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '12px' }}>
-              <div style={{ padding: '8px', border: '1px solid var(--border)', borderRadius: '6px', textAlign: 'center' }}>
+            <div className="decision-breakdown-grid">
+              <div style={{ padding: '10px 8px', border: '1px solid var(--border)', borderRadius: '8px', textAlign: 'center', backgroundColor: 'var(--surface-hover)' }}>
                 <div className="small-label">Repair</div>
-                <div style={{ fontSize: '18px', fontWeight: 650, color: 'var(--text-primary)', marginTop: '4px' }}>
+                <div className="num" style={{ fontSize: '18px', fontWeight: 600, color: 'var(--text-primary)', marginTop: '4px' }}>
                   {kpis.breakdown.repair}
                 </div>
                 <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
@@ -197,9 +197,9 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                 </div>
               </div>
 
-              <div style={{ padding: '8px', border: '1px solid var(--border)', borderRadius: '6px', textAlign: 'center' }}>
+              <div style={{ padding: '10px 8px', border: '1px solid var(--border)', borderRadius: '8px', textAlign: 'center', backgroundColor: 'var(--surface-hover)' }}>
                 <div className="small-label">Replace</div>
-                <div style={{ fontSize: '18px', fontWeight: 650, color: 'var(--text-primary)', marginTop: '4px' }}>
+                <div className="num" style={{ fontSize: '18px', fontWeight: 600, color: 'var(--text-primary)', marginTop: '4px' }}>
                   {kpis.breakdown.replace}
                 </div>
                 <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
@@ -207,9 +207,9 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                 </div>
               </div>
 
-              <div style={{ padding: '8px', border: '1px solid var(--border)', borderRadius: '6px', textAlign: 'center' }}>
+              <div style={{ padding: '10px 8px', border: '1px solid var(--border)', borderRadius: '8px', textAlign: 'center', backgroundColor: 'var(--surface-hover)' }}>
                 <div className="small-label">Refund</div>
-                <div style={{ fontSize: '18px', fontWeight: 650, color: 'var(--text-primary)', marginTop: '4px' }}>
+                <div className="num" style={{ fontSize: '18px', fontWeight: 600, color: 'var(--text-primary)', marginTop: '4px' }}>
                   {kpis.breakdown.refund}
                 </div>
                 <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
@@ -217,9 +217,9 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                 </div>
               </div>
 
-              <div style={{ padding: '8px', border: '1px solid var(--border)', borderRadius: '6px', textAlign: 'center' }}>
+              <div style={{ padding: '10px 8px', border: '1px solid var(--border)', borderRadius: '8px', textAlign: 'center', backgroundColor: 'var(--surface-hover)' }}>
                 <div className="small-label">Deny</div>
-                <div style={{ fontSize: '18px', fontWeight: 650, color: 'var(--text-primary)', marginTop: '4px' }}>
+                <div className="num" style={{ fontSize: '18px', fontWeight: 600, color: 'var(--text-primary)', marginTop: '4px' }}>
                   {kpis.breakdown.deny}
                 </div>
                 <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
@@ -227,9 +227,9 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                 </div>
               </div>
 
-              <div style={{ padding: '8px', border: '1px solid var(--border)', borderRadius: '6px', textAlign: 'center' }}>
+              <div style={{ padding: '10px 8px', border: '1px solid var(--border)', borderRadius: '8px', textAlign: 'center', backgroundColor: 'var(--surface-hover)' }}>
                 <div className="small-label">Request Info</div>
-                <div style={{ fontSize: '18px', fontWeight: 650, color: 'var(--text-primary)', marginTop: '4px' }}>
+                <div className="num" style={{ fontSize: '18px', fontWeight: 600, color: 'var(--text-primary)', marginTop: '4px' }}>
                   {kpis.breakdown.requestInfo}
                 </div>
                 <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
@@ -245,6 +245,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
           <div className="card-header">
             <span className="card-title">Active Alerts</span>
             <button
+              type="button"
               onClick={onNavigateToIntelligence}
               style={{ background: 'none', border: 'none', color: 'var(--primary)', fontSize: '12px', fontWeight: 600, cursor: 'pointer' }}
             >
@@ -259,22 +260,24 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                 style={{
                   padding: '10px 12px',
                   border: '1px solid var(--border)',
-                  borderRadius: '6px',
+                  borderLeft: a.riskLevel === 'CRITICAL' ? '3px solid var(--danger)' : '1px solid var(--border)',
+                  borderRadius: '8px',
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
-                  backgroundColor: a.riskLevel === 'CRITICAL' ? 'var(--critical-subtle)' : 'var(--surface-subtle)',
+                  backgroundColor: 'var(--surface-hover)',
+                  transition: 'border-color 0.14s ease',
                 }}
               >
                 <div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                     <span className={`badge ${a.riskLevel === 'CRITICAL' ? 'badge-critical' : 'badge-warning'}`}>
                       {a.riskLevel}
                     </span>
-                    <span style={{ fontSize: '13px', fontWeight: 600 }}>{a.productModel}</span>
+                    <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)' }}>{a.productModel}</span>
                   </div>
-                  <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginTop: '3px' }}>
+                  <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginTop: '4px' }}>
                     {a.componentName} · {a.multiplier.toFixed(1)}× baseline
                   </div>
                 </div>

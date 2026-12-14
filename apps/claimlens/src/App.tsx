@@ -9,6 +9,7 @@ import { ReviewQueuePage } from './pages/ReviewQueuePage';
 import { ProductIntelligencePage } from './pages/ProductIntelligencePage';
 import { BatchAnalysisPage } from './pages/BatchAnalysisPage';
 import { ReportsPage } from './pages/ReportsPage';
+import { ReturnsAnalyticsPage } from './pages/ReturnsAnalyticsPage';
 import { AiSettingsModal } from './components/settings/AiSettingsModal';
 import './styles/index.css';
 
@@ -24,10 +25,12 @@ export function App() {
   const [reportId, setReportId] = React.useState<string | undefined>();
 
   const [isSettingsOpen, setIsSettingsOpen] = React.useState(false);
+  const [isSidebarOpen, setIsSidebarOpen] = React.useState(false);
 
   const navigateTo = (route: NavRoute) => {
     setCurrentRoute(route);
     setSelectedClaimId(null);
+    setIsSidebarOpen(false);
   };
 
   const handleOpenClaim = (claimId: string) => {
@@ -55,6 +58,8 @@ export function App() {
         currentRoute={selectedClaimId ? 'claims' : currentRoute}
         onNavigate={navigateTo}
         onOpenSettings={() => setIsSettingsOpen(true)}
+        isOpen={isSidebarOpen}
+        onClose={() => setIsSidebarOpen(false)}
       />
 
       {/* Main Operations Area */}
@@ -70,6 +75,7 @@ export function App() {
             handleOpenClaim(claimId);
           }}
           onOpenSettings={() => setIsSettingsOpen(true)}
+          onToggleSidebar={() => setIsSidebarOpen((open) => !open)}
         />
 
         {/* Dynamic Route Content */}
@@ -117,6 +123,8 @@ export function App() {
               initialClaimId={reportClaimId}
               initialReportId={reportId}
             />
+          ) : currentRoute === 'returns-analytics' ? (
+            <ReturnsAnalyticsPage />
           ) : null}
         </main>
       </div>

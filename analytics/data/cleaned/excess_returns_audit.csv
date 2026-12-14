@@ -1,0 +1,16 @@
+return_id,order_id,order_item_id,product_id,return_date,quantity_returned,refund_amount,return_reason,return_status,classification,audit_reason,notes,quantity_ordered,prior_valid_returned_qty,excess_qty
+RET-50178,ORD-10044,ITM-20066,PRD-006,2025-05-10,3,389.97,Incompatible with Existing Setup,Processed,EXCESS_RETURN,"CUMULATIVE_EXCEEDS_ORDERED (ordered=3, prior=1, attempted=3)",,3,1,1
+RET-50447,ORD-10079,ITM-20117,PRD-009,2025-08-01,1,289.99,Arrived Damaged,Refunded,EXCESS_RETURN,"CUMULATIVE_EXCEEDS_ORDERED (ordered=2, prior=2, attempted=1)",,2,2,1
+RET-50449,ORD-10083,ITM-20123,PRD-006,2025-07-08,1,129.99,Wrong Item Shipped,Approved,EXCESS_RETURN,"CUMULATIVE_EXCEEDS_ORDERED (ordered=3, prior=3, attempted=1)",,3,3,1
+RET-50451,ORD-10113,ITM-20164,PRD-006,2025-12-11,1,129.99,Incompatible with Existing Setup,Processed,EXCESS_RETURN,"CUMULATIVE_EXCEEDS_ORDERED (ordered=2, prior=2, attempted=1)",Customer contacted support prior to return.,2,2,1
+RET-50452,ORD-10113,ITM-20164,PRD-006,2025-12-21,1,129.99,Customer Remorse / Not Needed,Processed,EXCESS_RETURN,"CUMULATIVE_EXCEEDS_ORDERED (ordered=2, prior=2, attempted=1)",,2,2,1
+RET-50453,ORD-10002,ITM-20004,PRD-015,2025-06-19,5,124.95,Defective Component,Processed,EXCESS_RETURN,"CUMULATIVE_EXCEEDS_ORDERED (ordered=2, prior=1, attempted=5)",,2,1,4
+RET-50454,ORD-10004,ITM-20008,PRD-018,2025-10-09,7,489.93,Defective Component,Refunded,EXCESS_RETURN,"CUMULATIVE_EXCEEDS_ORDERED (ordered=3, prior=3, attempted=7)",,3,3,7
+RET-50455,ORD-10005,ITM-20010,PRD-018,2025-03-21,5,349.95,Defective Component,Refunded,EXCESS_RETURN,"CUMULATIVE_EXCEEDS_ORDERED (ordered=1, prior=1, attempted=5)",,1,1,5
+RET-50456,ORD-10010,ITM-20018,PRD-016,2025-04-24,4,476.0,Defective Component,Processed,EXCESS_RETURN,"CUMULATIVE_EXCEEDS_ORDERED (ordered=2, prior=0, attempted=4)",Customer contacted support prior to return.,2,0,2
+RET-50457,ORD-10014,ITM-20023,PRD-020,2025-12-17,4,79.96,Defective Component,Refunded,EXCESS_RETURN,"CUMULATIVE_EXCEEDS_ORDERED (ordered=1, prior=1, attempted=4)",Customer contacted support prior to return.,1,1,4
+RET-50458,ORD-10015,ITM-20025,PRD-020,2025-05-02,7,139.93,Defective Component,Refunded,EXCESS_RETURN,"CUMULATIVE_EXCEEDS_ORDERED (ordered=3, prior=2, attempted=7)",,3,2,6
+RET-50459,ORD-10026,ITM-20039,PRD-018,2025-11-01,5,349.95,Defective Component,Refunded,EXCESS_RETURN,"CUMULATIVE_EXCEEDS_ORDERED (ordered=2, prior=0, attempted=5)",,2,0,3
+RET-50460,ORD-10027,ITM-20041,PRD-018,2025-11-29,3,209.97,Defective Component,Refunded,EXCESS_RETURN,"CUMULATIVE_EXCEEDS_ORDERED (ordered=1, prior=1, attempted=3)",,1,1,3
+RET-50461,ORD-10035,ITM-20053,PRD-018,2025-09-21,7,489.93,Defective Component,Refunded,EXCESS_RETURN,"CUMULATIVE_EXCEEDS_ORDERED (ordered=3, prior=3, attempted=7)",,3,3,7
+RET-50462,ORD-10036,ITM-20055,PRD-019,2025-02-16,7,209.65,Defective Component,Processed,EXCESS_RETURN,"CUMULATIVE_EXCEEDS_ORDERED (ordered=3, prior=3, attempted=7)",,3,3,7

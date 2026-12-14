@@ -1,0 +1,161 @@
+// =============================================================================
+// NIVARA Retail Product Returns & Refund Analysis — Verified DAX Measures
+// Star Schema Relationships:
+//   - ORDERS[order_id]            1 -> * ORDER_ITEMS[order_id]
+//   - ORDER_ITEMS[order_item_id]  1 -> * RETURNS[order_item_id]
+//   - DIM_CALENDAR[Date]          1 -> * ORDERS[order_date]  (Active)
+//   - DIM_CALENDAR[Date]          1 -> * RETURNS[return_date] (Inactive)
+// =============================================================================
+
+// --- 1. VOLUME & INCIDENCE KPIS (Safe against one-to-many join multiplication) ---
+
+Total Orders =
+DISTINCTCOUNT(ORDERS[order_id])
+
+Total Order Items =
+COUNTROWS(ORDER_ITEMS)
+
+Units Ordered =
+SUM(ORDER_ITEMS[quantity_ordered])
+
+Units Returned =
+SUM(RETURNS[quantity_returned])
+
+Valid Return Events =
+COUNTROWS(RETURNS)
+
+Quantity Return Rate % =
+DIVIDE([Units Returned], [Units Ordered], BLANK())
+
+Orders With Line Items =
+DISTINCTCOUNT(ORDER_ITEMS[order_id])
+
+Orders With Valid Returns =
+DISTINCTCOUNT(RETURNS[order_id])
+
+Order Return Incidence % =
+DIVIDE([Orders With Valid Returns], [Total Orders], BLANK())
+
+Item Scope Order Return Incidence % =
+DIVIDE([Orders With Valid Returns], [Orders With Line Items], BLANK())
+
+
+// --- 2. FINANCIAL KPIS ---
+
+Gross Sales USD =
+SUM(ORDER_ITEMS[line_total])
+
+Total Valid Refunds USD =
+SUM(RETURNS[refund_amount])
+
+Refund % of Gross Sales =
+DIVIDE([Total Valid Refunds USD], [Gross Sales USD], BLANK())
+
+
+// --- 3. CATEGORY & RETURN REASON SHARE MEASURES ---
+
+Category Share of Returned Units % =
+DIVIDE(
+    [Units Returned],
+    CALCULATE([Units Returned], ALL(ORDER_ITEMS[category])),
+    BLANK()
+)
+
+Reason Share of Returned Units % =
+DIVIDE(
+    [Units Returned],
+    CALCULATE([Units Returned], ALL(RETURNS[return_reason])),
+    BLANK()
+)
+
+Reason Share of Return Events % =
+DIVIDE(
+    [Valid Return Events],
+    CALCULATE([Valid Return Events], ALL(RETURNS[return_reason])),
+    BLANK()
+)
+
+Avg Returned Units per Event =
+DIVIDE([Units Returned], [Valid Return Events], BLANK())
+
+
+// --- 4. MONTHLY TRENDS (DUAL-DATE MODEL + JAN 2026 SPILLOVER BLANK() SAFETY) ---
+
+Monthly Orders Placed =
+[Total Orders]
+
+Monthly Units Ordered =
+[Units Ordered]
+
+Monthly Units Returned =
+CALCULATE(
+    [Units Returned],
+    USERELATIONSHIP(DIM_CALENDAR[Date], RETURNS[return_date])
+)
+
+Monthly Return Events =
+CALCULATE(
+    [Valid Return Events],
+    USERELATIONSHIP(DIM_CALENDAR[Date], RETURNS[return_date])
+)
+
+Monthly Return-to-Order Ratio % =
+// Evaluates to BLANK() in January 2026 where Monthly Units Ordered = 0 (6 spillover returns)
+DIVIDE([Monthly Units Returned], [Monthly Units Ordered], BLANK())
+
+Monthly Refunds USD =
+CALCULATE(
+    [Total Valid Refunds USD],
+    USERELATIONSHIP(DIM_CALENDAR[Date], RETURNS[return_date])
+)
+
+Cumulative Refunds Running USD =
+VAR CurrentMaxDate = MAX(DIM_CALENDAR[Date])
+RETURN
+CALCULATE(
+    [Total Valid Refunds USD],
+    FILTER(
+        ALL(DIM_CALENDAR),
+        DIM_CALENDAR[Date] <= CurrentMaxDate
+    ),
+    USERELATIONSHIP(DIM_CALENDAR[Date], RETURNS[return_date])
+)
+
+MoM Refund Change USD =
+VAR PrevMonthRefund =
+    CALCULATE(
+        [Monthly Refunds USD],
+        DATEADD(DIM_CALENDAR[Date], -1, MONTH)
+    )
+RETURN
+IF(ISBLANK(PrevMonthRefund), BLANK(), [Monthly Refunds USD] - PrevMonthRefund)
+
+
+// --- 5. DATA QUALITY & 490 RAW RECORD RECONCILIATION ---
+
+Valid Returns Retained =
+COUNTROWS(RETURNS)
+
+Orphan Return Records =
+COUNTROWS(ORPHAN_RETURNS_AUDIT)
+
+Duplicate Return Records =
+COUNTROWS(DUPLICATE_RETURNS_AUDIT)
+
+Excess Return Records =
+COUNTROWS(EXCESS_RETURNS_AUDIT)
+
+Invalid Return Records =
+0
+
+Total Quarantined Anomalies =
+[Orphan Return Records] + [Duplicate Return Records] + [Excess Return Records] + [Invalid Return Records]
+
+Total Raw Return Records =
+[Valid Returns Retained] + [Total Quarantined Anomalies]
+
+Valid Return Retention Rate % =
+DIVIDE([Valid Returns Retained], [Total Raw Return Records], BLANK())
+
+Excess Units Quarantined =
+SUM(EXCESS_RETURNS_AUDIT[excess_qty])

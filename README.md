@@ -1,234 +1,235 @@
-# Nivara
+# NIVARA
 
-> **Enterprise AI Warranty Claim Triage & Product Fault Intelligence Platform**  
-> *Resolve warranty claims automatically. Catch product defects before they become recalls.*
+> **Enterprise Warranty Claim Triage, Fault Intelligence & Retail Returns Analytics Platform**  
+> *Automate warranty adjudication, detect manufacturing defect spikes early, and govern post-sale retail return & refund exposure from one unified Light Enterprise console.*
 
-[![GitHub Repository](https://img.shields.io/badge/GitHub-singhsaksham3227--svg%2FNIVARA-blue?style=flat-square&logo=github)](https://github.com/singhsaksham3227-svg/NIVARA)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.5-blue?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
-[![React](https://img.shields.io/badge/React-18.3-61dafb?style=flat-square&logo=react)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-6.4-646CFF?style=flat-square&logo=vite)](https://vitejs.dev/)
-[![AI Engine](https://img.shields.io/badge/AI_Engine-Groq_Cloud_%2F_Qwen_3.6_27B-f97316?style=flat-square)](https://groq.com/)
-[![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
+[![GitHub Repository](https://img.shields.io/badge/GitHub-singhsaksham3227--svg%2FNIVARA-233B65?style=flat-square&logo=github)](https://github.com/singhsaksham3227-svg/NIVARA)
+[![React](https://img.shields.io/badge/React-18.3-3769D6?style=flat-square&logo=react)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3769D6?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-6.1-646CFF?style=flat-square&logo=vite)](https://vitejs.dev/)
+[![Python](https://img.shields.io/badge/Python-3.12%20%7C%20pandas-16845B?style=flat-square&logo=python)](https://www.python.org/)
 
 ---
 
 ## Executive Summary
 
-**Nivara** is a mission-critical operations console designed for warranty adjudication, reverse logistics, and reliability engineering teams at consumer electronics, smart appliance, and industrial equipment manufacturers.
+**NIVARA** unites two complementary post-sale operations domains inside the **ClaimLens** workstation (`apps/claimlens/`) while keeping their data stores, domain models, and business logic strictly decoupled:
 
-Managing warranty claims has historically been a manual, costly, and error-prone process. Operations teams are burdened with fraudulent claims, mismatched receipts, ambiguous damage photos, and disjointed repair depot communication. More dangerously, component defects in manufacturing lots often slip through as isolated claims until widespread field failures force an emergency public recall.
-
-Nivara solves both problems simultaneously:
-1. **Intelligent Claim Triage:** Ingests purchase receipts, photographic evidence, customer statements, and machine diagnostic telemetry to cross-examine validity and output an automated decision (`REPAIR`, `REPLACE`, `REFUND`, `DENY`, or `REQUEST_MORE_INFO`) in seconds.
-2. **Defect Early-Warning Intelligence:** Continuously monitors return rates against engineering baselines across production batches, flagging anomalous component spikes (e.g., a 4.0× failure multiplier) before they escalate into catastrophic recalls.
-
----
-
-## Visual Tour of the Operations Workstation
-
-Nivara features the **"Precision Operations"** design system — an industrial, low-fatigue interface engineered for reliability officers and claims adjusters.
-
-### 1. Operations Dashboard
-*Uniform navy operational metrics, compact 72–88px critical alert strip, live decision distribution, active defect alerts, and real-time claim intake ledger.*
-
-![Operations Dashboard](docs/screenshots/01_dashboard.png)
+1. **Warranty Operations (Core Platform):**
+   - Multi-modal claim triage cross-examining customer statements, receipt OCR, defect imagery, and telemetry into structured recommendations (`REPAIR`, `REPLACE`, `REFUND`, `DENY`, or `REQUEST_MORE_INFO`).
+   - Strict separation between **OBSERVED** physical evidence and **INFERRED** engineering hypotheses, plus human discretionary Review Queue overrides, batch CSV defect surveillance (`4.0×` baseline alerts), and print-ready RMA reports.
+   - Runs deterministically offline in **Development Mode** or connects to live vision/reasoning models (Groq Cloud API) via in-app settings.
+2. **Retail Analytics — Returns & Refunds (`analytics/` + 6-Tab ClaimLens Suite):**
+   - End-to-end retail e-commerce returns and refund intelligence pipeline spanning **Python ETL & quarantine** (`analytics/python/`), **Oracle 19c/21c/23ai relational SQL** (`analytics/sql/`), **Power BI semantic model & theme** (`analytics/powerbi/`), a lightweight **Python/Oracle HTTP bridge** (`returns_api_server.py`), and six dedicated analytical tabs inside ClaimLens.
 
 ---
 
-### 2. Warranty Claims Master Index
-*High-density operations table with multi-criteria filtering (search query, AI recommendation, warranty status, lifecycle status, production lot), sortable headers, and status badges.*
+## Platform Showcase (Light Enterprise UI)
 
-![Claims Master Index](docs/screenshots/02_claims.png)
+Redesigned with a **Light Enterprise Analytics** system (`#F6F8FB` canvas, `#FFFFFF` cards, `#233B65` deep navy accents, `#3769D6` interactive blue, custom responsive inline SVGs with zero charting-library bloat).
 
----
+### 1. Warranty Operations Dashboard
+*Real-time warranty KPIs, compact batch defect alert banner (`4.0×` failure spike), five-outcome decision distribution bar, prioritized active alerts, and claim intake ledger.*
 
-### 3. Guided 4-Step Claim Intake & Live Summary
-*Progressive intake flow (Customer & Product, Claim Details, Multi-Modal Evidence & Vision, Review & Submit) with dynamic vision model selection and a persistent real-time dossier summary.*
-
-![New Claim Intake](docs/screenshots/03_new_claim.png)
+![Warranty Operations Dashboard](docs/screenshots/demo/01_warranty_dashboard.png)
 
 ---
 
-### 4. Forensic Investigation Workstation (Claim Detail)
-*70/30 investigation workstation separating verifiable physical evidence from inferred hypotheses, complete with warranty term ledger, diagnostic trace, and operator override controls with mandatory engineering rationale.*
+### 2. Returns Overview (`RETAIL ANALYTICS`)
+*Nine-KPI executive scorecard (`2,800` orders, `4,946` items, `12,045` ordered units, `673` returned units, `5.59%` quantity rate, `13.14%` order incidence, `$1,641,256.91` gross sales, `$126,723.92` refunds, `7.72%` refund share), live data-source badge, 13-month combo chart, category rates, Top 5 reasons, return status breakdown (`447` events), and benchmark SKUs.*
 
-![Claim Detail Workstation](docs/screenshots/04_claim_detail.png)
-
----
-
-### 5. Discretionary Review Queue Workbench
-*Operations workbench displaying exceptions routed for human judgment (evidence conflicts, low confidence, missing documents, unverified warranty, or suspected physical abuse).*
-
-![Review Queue](docs/screenshots/05_review_queue.png)
+![Returns Overview Tab](docs/screenshots/demo/02_returns_overview.png)
 
 ---
 
-### 6. Product Fault Intelligence & Anomaly Matrix
-*Fleet reliability monitoring detecting component failure spikes across facilities, serial batches, and production dates.*
+### 3. Product Return Analysis (`Products` Tab)
+*Searchable by SKU ID or product name, filterable by merchandise category, sortable across all 20 SKUs, full-catalog return-rate comparison bars, Top/Bottom 5 SKU cohorts, and dynamic benchmark highlighting (`PRD-003` at `18.00%`).*
 
-![Product Fault Intelligence](docs/screenshots/06_product_intelligence.png)
-
----
-
-### 7. High-Throughput Batch Telemetry Ingestion
-*Data ingestion engine parsing large warranty claim batches (CSV), executing unsupervised defect clustering, and computing total warranty exposure.*
-
-![Batch Analysis](docs/screenshots/07_batch_analysis.png)
+![Product Analysis Tab](docs/screenshots/demo/03_returns_products.png)
 
 ---
 
-### 8. Official Documentation & Engineering Reports
-*Print-ready verified Return Material Authorization (RMA) slips with barcodes, Engineering Defect Advisories, and Claim Decision Summaries.*
+### 4. Category Performance (`Categories` Tab)
+*Quantity-weighted return rates across all 5 categories (`6.91%` to `4.16%`), returned-unit contribution shares (`100%` sum), gross sales vs. refund exposure bars (`Computing & Displays` leading refund share at `11.27%`), and expandable SKU breakdowns per category.*
 
-![Official Documentation](docs/screenshots/08_reports.png)
-
----
-
-## Key Industry Use Cases
-
-### 1. Consumer Electronics (OLED Displays, Mobile, Wearables, Laptops)
-- **Challenge:** High volume of claims with screen lines, backlight bleeding, and failure to power on, mixed with unadmitted accidental drops and liquid spills.
-- **Nivara In Action:** Automatically cross-examines chassis damage photographs and built-in self-test (BIST) telemetry against customer claims. Detects micro-cracks on bezel corners or liquid ingress indicators, instantly denying ineligible claims under §4.2 accidental damage exclusions while fast-tracking verified panel driver faults.
-
-### 2. Major Smart Home Appliances (Washing Machines, Dishwashers, Refrigeration)
-- **Challenge:** Complex mechanical, electrical, and firmware interactions where diagnostic error codes (e.g. `E17`, `H02`) require cross-referencing against parts catalogs and transit lock inspection.
-- **Nivara In Action:** Ingests machine error dumps and audio/photo recordings of grinding pumps. Confirms component failure (e.g. drum drive bearing unit), calculates labor hours and part costs, verifies authorized dealer purchase invoices via OCR, and dispatches RMA instructions specifying drum-lock transit bolt placement.
-
-### 3. High-Throughput E-Commerce & Retail Return Logistics
-- **Challenge:** Return processing bottlenecks at 3PL depots where manual inspection delays refunds, creating customer friction and inventory depreciation.
-- **Nivara In Action:** Depots scan package labels and upload intake photos. Nivara extracts receipt metadata, verifies serial number validity against production manifests, determines whether the item should be refurbished or scrapped, and issues instant barcode return slips.
-
-### 4. Manufacturing Quality Assurance & Early Recall Prevention
-- **Challenge:** Assembly defects from third-party component suppliers (e.g. substandard bearing case-hardening or cold solder joints) take 6–9 months to show up in aggregate warranty reports.
-- **Nivara In Action:** Grouping claims by production batch (e.g. `B26-04`) and comparing against historical failure baselines. When a lot exhibits a statistically significant spike (e.g. 9.68% failure rate vs. 2.1% baseline = 4.6× multiplier), Nivara fires an early Critical Defect Alert, enabling proactive customer outreach and targeted parts quarantine.
+![Category Analysis Tab](docs/screenshots/demo/04_returns_categories.png)
 
 ---
 
-## Architectural & Technical Advantages
+### 5. Return Reasons (`Return Reasons` Tab)
+*Explicit separation of return transaction events (`447`) vs. physical returned units (`673`), ranked 7-reason breakdown (`Wrong Item Shipped` leading with `74` events / `104` units), Top 5 concentration (`74.00%`), SVG share ring, and transparent schema-scope disclosures.*
 
-| Advantage | How Nivara Implements It | Competitive Difference |
-| :--- | :--- | :--- |
-| **Multi-Modal Cross-Examination** | Joint reasoning across text narratives, receipt OCR, high-resolution defect images, and diagnostic error codes. | Standard tools review text only or require disconnected manual inspections. |
-| **Strict Separation of Facts vs Hypotheses** | Evidence cards explicitly isolate **OBSERVED** physical facts (cracks, scratches, stains, error codes) from **INFERRED** hypotheses (potential fault, impact cause). | Prevents AI hallucination from being recorded as official engineering findings. |
-| **Zero Hardcoded Models** | Dynamic discovery via provider API (`/api/ai/models`) with capability-based filtering (Vision vs Reasoning) and preference for **Qwen 3.6 27B**. | Never breaks when models are deprecated or upgraded by AI providers. |
-| **Precision Operations UI** | Restrained industrial palette (`#0F172A`, `#2563EB`, `#059669`, `#DC2626`), high-density tables, and compact 72–88px critical alert strips. | Calm and professional; designed for high-stress operational decision-making. |
-| **Decoupled Workflow Architecture** | Built upon a clean `IRocketRideProvider` interface compatible with RocketRide DAP distributed workers. | Future-proof architecture; easily swap between local simulation and enterprise clusters. |
-| **Offline Deterministic Simulation** | Full featured development mode with realistic simulation of 1,250 historical batch records and multi-modal edge cases. | Instant local onboarding for developers without external API keys or cloud spend. |
+![Return Reasons Analysis Tab](docs/screenshots/demo/05_returns_reasons.png)
 
 ---
 
-## Business & Financial Benefits for Companies
+### 6. Monthly Trends & Jan 2026 Spillover (`Monthly Trends` Tab)
+*13-month order-date vs. return-date series (`2025-01`–`2026-01`) with click/hover inspection, rate trend line, cumulative refund curve, MoM delta ledger, and explicit spillover handling for **January 2026** (`0` orders, `6` returned units, `N/A` ratio — never dividing by zero or fabricating orders).*
 
-### 1. 85%+ Reduction in Claims Processing Costs
-Traditional warranty claims cost between **$45 and $75** per claim in manual technician and adjuster review. Nivara automates standard eligible claims in under **2.0 seconds** at an average inference cost of **$0.88** per claim.
-
-### 2. Fraud & Ineligible Claim Mitigation (18–25% Payout Savings)
-By cross-referencing invoice retailer data, warranty purchase timelines, and photographic evidence of external abuse, Nivara stops fraudulent warranty claims, expired submissions, and unadmitted drop damage.
-
-### 3. Multi-Million Dollar Recall Avoidance
-The average automotive and appliance product recall costs between **$12M and $50M+** in logistics, customer compensation, and brand damage. Nivara's anomaly engine identifies supplier batch defects within days of initial field deployment, enabling targeted component quarantine and localized service bulletins before regulators intervene.
-
-### 4. Slashed Turnaround Times (7 Days → Under 2 Seconds)
-Customer satisfaction (CSAT) drops by 15% for every 48 hours a warranty claim remains pending. Nivara delivers instant automated resolution for clear-cut claims and provides structured investigation workspaces for edge-case exceptions.
-
-### 5. Financial Accuracy & Warranty Reserve Optimization
-Corporate finance departments typically lock up millions in conservative warranty reserves. Nivara provides granular actuarial telemetry by product line and component, allowing CFOs to optimize balance sheet reserves.
+![Monthly Trends Analysis Tab](docs/screenshots/demo/06_returns_monthly_trends.png)
 
 ---
 
-## Tech Stack
+### 7. Data Quality & Quarantine Governance (`Data Quality` Tab)
+*Interactive ETL governance console reconciling **`490 = 447 + 20 + 8 + 15 + 0`** across valid returns, missing-parent orphan records (`20`), exact duplicate retries (`8`), cumulative excess quantity claims (`15`), and schema-invalid rows (`0`), alongside 9 cleaning audit counters and filterable exception tables.*
 
-- **Frontend:** React 18, TypeScript 5.5, Vite 6
-- **Styling:** Precision Operations CSS (Zero UI bloat, sub-11KB bundle)
-- **Icons:** Lucide React
-- **AI Inference:** Groq Cloud API (`qwen-3.6-27b-instruct`, `llama-3.3-70b-versatile`, `llama-3.2-11b-vision-preview`)
-- **Workflow Engine:** RocketRide DAP Architecture with deterministic development fallback
-- **State & Storage:** Reactive in-memory store with local persistence & automatic schema migration
+![Data Quality and Reconciliation Tab](docs/screenshots/demo/07_returns_data_quality.png)
 
 ---
 
-## Installation & Setup Guide
+## Verified Dataset & Cross-Layer Benchmark Reconciliation
 
-### Prerequisites
-- **Node.js**: `18.0.0` or higher
-- **npm** or **pnpm**
+All downstream analytics layers reconcile strictly to the verified Phase 3 cleaned outputs (`analytics/data/cleaned/`):
 
-### Step-by-Step Setup
+| Metric | Verified Value | Layer Alignment (`Python ETL` = `SQL Views` = `Power BI DAX` = `ClaimLens UI`) |
+|---|---:|---|
+| **Cleaned Orders** (`orders_cleaned.csv`) | **`2,800`** | Unique verified orders |
+| **Cleaned Order Items** (`order_items_cleaned.csv`) | **`4,946`** | Grain used to prevent one-to-many join inflation |
+| **Raw Returns Reconciled** (`returns_raw.csv`) | **`490`** | **`447`** valid + **`20`** orphan + **`8`** duplicate + **`15`** excess + **`0`** invalid (`91.22%` retention) |
+| **Units Ordered vs. Valid Units Returned** | **`12,045` / `673`** | Quantity-weighted physical volumes |
+| **Quantity Return Rate** | **`5.59%`** | `673 / 12,045` |
+| **Order Return Incidence** | **`13.14%`** | `368 / 2,800` orders with `>= 1` valid return |
+| **Gross Sales** | **`$1,641,256.91`** | Sum across all `4,946` order line items |
+| **Total Valid Refunds** | **`$126,723.92`** | **`7.72%`** refund share of gross sales |
+| **January 2026 Spillover Period** | **`6` units / `0` orders** | `N/A` / `NULL` / `BLANK()` monthly ratio preserved without coercion |
 
-1. **Clone the Repository:**
-   ```bash
-   git clone https://github.com/singhsaksham3227-svg/NIVARA.git
-   cd NIVARA/apps/claimlens
-   ```
+### Mandatory Benchmark Products (`PRD-001` – `PRD-005`)
 
-2. **Install Dependencies:**
-   ```bash
-   npm install
-   ```
-
-3. **Configure Environment Variables (Optional):**
-   Copy `.env.example` to create your local `.env`:
-   ```bash
-   cp .env.example .env
-   ```
-   Provide your Groq Cloud API key:
-   ```env
-   GROQ_API_KEY=gsk_your_groq_api_key_here
-   ```
-   *(Note: You can also configure or change the API key directly within the in-app Settings modal at any time).*
-
-4. **Start the Development Server:**
-   ```bash
-   npm run dev
-   ```
-   Open your browser at `http://localhost:3000`.
+| Product ID | Product Name | Category | Ordered | Returned | Return Rate |
+|---|---|---|---:|---:|---:|
+| **`PRD-003`** | UltraVision 4K OLED Smart Monitor | Computing & Displays | 400 | 72 | **`18.00%`** |
+| **`PRD-001`** | Apex Pro Noise-Cancelling Headphones | Audio & Accessories | 500 | 85 | **`17.00%`** |
+| **`PRD-005`** | SwiftCharge 100W GaN Charging Station | Mobile Accessories | 600 | 66 | **`11.00%`** |
+| **`PRD-002`** | AeroFlow Ergonomic Mesh Chair | Furniture & Office | 350 | 28 | **`8.00%`** |
+| **`PRD-004`** | HydroPeak Thermal Travel Flask | Kitchen & Outdoor | 800 | 32 | **`4.00%`** |
 
 ---
 
-## Operational Workflows
+## Architecture & Repository Layout
 
-### 1. Development Simulation Mode (Offline)
-Nivara starts in **Development Mode** (`AI ENGINE ○ Development mode`). All OCR extraction, photo damage analysis, and policy triage execute via an offline deterministic simulation engine. You can test all workflows, edge cases, and 1,250-record batch clusters without an external API key.
-
-### 2. Activating Real Cloud Inference
-1. Click the **AI ENGINE** pill or the **Settings** gear icon in the top navigation bar.
-2. Select **CLOUD INFERENCE**.
-3. Input your [Groq API Key](https://console.groq.com/keys).
-4. Click **Fetch Models** to dynamically discover available models.
-5. Click **Save & Apply**. Real multi-modal vision inspection and reasoning immediately activate across all intakes.
-
-### 3. Submitting a New Claim
-1. Navigate to **New Claim** or click **Intake New Claim** on the Dashboard.
-2. Load one of the preset scenarios (**Normal Preset**, **Conflict Preset**, or **Expired Preset**) or enter custom claim details.
-3. Advance through the 4-step wizard, inspect the live updating claim summary on the right, and submit for automated triage.
-4. If an evidence conflict or low confidence is detected, the claim is immediately routed to the **Review Queue**.
-
-### 4. Reviewing Exceptions
-1. Open **Review Queue** to inspect claims requiring human discretion.
-2. Click any row to view the full evidence dossier, audit history, and flagged contradictions.
-3. Provide an engineering justification and execute an **Approval**, **Override**, or **Request More Information**.
-
-### 5. Running Batch Analysis
-1. Navigate to **Batch Analysis**.
-2. Drag and drop a historical claims CSV or click **Load 1,250 Records Sample**.
-3. Click **Execute Ingestion & Clustering** to observe real-time cluster identification, component multipliers, and financial exposure calculations.
-
----
-
-## Quality & Build Verification
-
-Nivara maintains strict type-safety and visual consistency:
-
-```bash
-# Run strict TypeScript typecheck
-npm run typecheck
-
-# Build optimized production bundle
-npm run build
+```text
+NIVARA/
+├── apps/
+│   └── claimlens/                  # React 18 + TypeScript 5.7 + Vite 6 console
+│       ├── src/
+│       │   ├── components/
+│       │   │   ├── layout/         # Light Enterprise Sidebar, TopBar, navigation
+│       │   │   ├── returns/        # 6 Returns & Refunds tabs + shared UI helpers
+│       │   │   └── ...             # Warranty Dashboard, Claims, Review Queue, Vision/OCR
+│       │   ├── data/               # returnsAnalyticsBundle.json (validated export)
+│       │   ├── pages/              # Dashboard, Claims, ReturnsAnalyticsPage, Reports, etc.
+│       │   ├── services/           # IRocketRideProvider + IReturnsDataProvider (Static & API)
+│       │   ├── store/              # Warranty state store (isolated from Retail Returns)
+│       │   └── types/              # Strict TypeScript contracts (returns.ts, claim.ts)
+│       └── vite.config.ts          # Dev/preview server + /api/returns proxy -> :8001
+├── analytics/
+│   ├── data/
+│   │   ├── raw/                    # Raw source CSVs (read-only)
+│   │   ├── cleaned/                # Verified Phase 3 CSVs, audits & JSON summaries
+│   │   └── documentation/          # Data dictionary & relational model docs
+│   ├── python/
+│   │   ├── etl_pipeline.py         # Deterministic ETL & 4-bucket quarantine engine
+│   │   ├── verify_calculations.py  # 9 unit/invariant tests + 5 benchmark SKUs
+│   │   ├── export_ui_bundle.py     # Verified JSON bundle exporter with assertion gates
+│   │   ├── returns_api_server.py   # Stdlib HTTP API server (--source verified | oracle)
+│   │   └── README.md               # Python environment & ETL setup guide
+│   ├── sql/
+│   │   ├── 01_create_tables.sql    # Oracle DDL + composite FK (order_item_id, order_id)
+│   │   ├── 02_load_data.sql        # Load verification + DBMS_STATS
+│   │   ├── 03_validation.sql       # Relational integrity & PL/SQL benchmark checks
+│   │   ├── 04_analytical_queries.sql # 13 analytical queries (item-grain join safety)
+│   │   ├── 05_create_views.sql     # 7 VW_* analytical views
+│   │   ├── 06_final_report_queries.sql
+│   │   ├── loader/*.ctl            # SQL*Loader control files (orders, order_items, returns)
+│   │   ├── verify_sql_logic.py     # Offline SQLite relational parity & .ctl header verifier
+│   │   └── README.md               # Oracle compatibility (12.1+ / 19c / 21c / 23ai) & runbook
+│   └── powerbi/
+│       ├── nivara_powerbi_theme.json
+│       ├── power_query_m_scripts.pq
+│       ├── dax_measures.dax        # Star Schema measures + USERELATIONSHIP + BLANK() safety
+│       ├── verify_powerbi_measures.py
+│       └── POWERBI_DASHBOARD_SPEC.md
+└── docs/
+    ├── DEMO_GUIDE.md               # Guided walkthrough & analytical findings
+    ├── PROJECT_COMPLETION_QA_REPORT.md
+    └── screenshots/demo/           # Redesigned UI captures (Warranty + 6 Returns tabs)
 ```
 
+### Pluggable Data Provider Architecture (`IReturnsDataProvider`)
+- **Default Offline Mode (`StaticVerifiedReturnsProvider`):** When `VITE_RETURNS_API_URL` is unset, ClaimLens loads directly from the verified TypeScript-typed bundle [`apps/claimlens/src/data/returnsAnalyticsBundle.json`](apps/claimlens/src/data/returnsAnalyticsBundle.json).
+- **Live HTTP / Oracle Bridge (`ApiReturnsDataProvider`):** Setting `VITE_RETURNS_API_URL=/api/returns` switches ClaimLens cleanly to query `GET /api/returns/*` served by [`analytics/python/returns_api_server.py`](analytics/python/returns_api_server.py) (`--source verified` for CSV-backed local demos or `--source oracle` for Oracle Database `VW_*` views via `oracledb` environment variables, with zero DB credentials ever exposed in frontend code).
+
 ---
 
-## License
+## Local Setup & Run Commands
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+### Prerequisites
+- **Node.js** `18+` and **npm**
+- **Python** `3.12+` (for running the ETL pipeline, verifier scripts, or optional HTTP API server)
+
+### 1. Install Frontend Dependencies & Run ClaimLens (Offline Verified Mode)
+```powershell
+cd apps\claimlens
+npm.cmd install
+npm.cmd run dev
+```
+Open the local Vite URL (`http://localhost:3000/` or specify `--port 3001` if port `3000` is occupied).
+
+### 2. Run ClaimLens Connected to the Returns HTTP API Server
+**Terminal 1 — Start Python API Server (`127.0.0.1:8001`):**
+```powershell
+cd analytics\python
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe .\returns_api_server.py --port 8001 --source verified
+```
+
+**Terminal 2 — Start ClaimLens with API Proxy Enabled:**
+```powershell
+cd apps\claimlens
+$env:VITE_RETURNS_API_URL = '/api/returns'
+npm.cmd run dev -- --port 3001 --host 127.0.0.1
+```
+Navigate to **Returns & Refunds** under `RETAIL ANALYTICS` in the sidebar and confirm the header displays `DATA SOURCE • Live Analytics API (Oracle / Python)`.
+
+*(Optional)* Configure Warranty Cloud AI inference by copying `.env.example` to `apps/claimlens/.env` and adding `GROQ_API_KEY`, or configure it interactively via the in-app **Settings** modal. Never commit `.env` secrets.
+
+---
+
+## Verification & Quality Checks
+
+### Automated Checks Executed Locally
+```powershell
+# Frontend TypeScript check & production Vite build
+npm.cmd run typecheck
+npm.cmd run build
+
+# Python ETL calculation & 9 unit/invariant tests
+.\analytics\python\.venv\Scripts\python.exe .\analytics\python\verify_calculations.py
+
+# Regenerate & assert-verify ClaimLens JSON bundle
+.\analytics\python\.venv\Scripts\python.exe .\analytics\python\export_ui_bundle.py
+
+# Offline SQLite relational stand-in for Oracle SQL views & SQL*Loader .ctl headers
+.\analytics\python\.venv\Scripts\python.exe .\analytics\sql\verify_sql_logic.py
+
+# Offline verification of Power BI M CSV schemas & DAX measures
+.\analytics\python\.venv\Scripts\python.exe .\analytics\powerbi\verify_powerbi_measures.py
+```
+
+### Explicit Validation Status (`Completed` vs. `NOT TESTED` External Runtimes)
+- **Completed & Verified Live Locally:** Python ETL (`etl_pipeline.py` + `9/9` unit tests), UI bundle exporter (`export_ui_bundle.py`), Python HTTP API (`returns_api_server.py --source verified`), ClaimLens Warranty Operations & 6-tab Returns & Refunds UI, TypeScript typecheck, production build, and responsive browser verification across `1440px`, `1366px`, `1024px`, `820px`, and `390px`.
+- **Completed & Verified Offline Only:** Oracle SQL scripts [`analytics/sql/01`–`06`](analytics/sql/README.md) & SQL\*Loader `.ctl` column contracts (validated relationally via Python `sqlite3` in [`verify_sql_logic.py`](analytics/sql/verify_sql_logic.py)) and Power BI M scripts, theme JSON, & DAX measures [`analytics/powerbi/`](analytics/powerbi/POWERBI_DASHBOARD_SPEC.md) (validated via [`verify_powerbi_measures.py`](analytics/powerbi/verify_powerbi_measures.py)).
+- **Pending External Runtime Validation (`NOT TESTED`):**
+  - **Live Oracle Database (`19c`/`21c`/`23ai`):** No Oracle Database server, `sqlplus`, `sqlcl`, or `sqlldr` runtime is installed on this development host; therefore live Oracle execution and `returns_api_server.py --source oracle` remain pending execution against a live Oracle PDB (`FREEPDB1`). See [`analytics/sql/README.md`](analytics/sql/README.md).
+  - **Power BI Desktop `.pbix` Rendering:** Power BI Desktop (`PBIDesktop.exe`) is not installed on this development host; therefore interactive `.pbix` report assembly and slicer visual inspection remain pending execution in Power BI Desktop using the assets in [`analytics/powerbi/`](analytics/powerbi/POWERBI_DASHBOARD_SPEC.md).
+
+---
+
+## Documentation Index
+
+- [`docs/DEMO_GUIDE.md`](docs/DEMO_GUIDE.md) — Guided demonstration script, dataset summary, and analytical takeaways
+- [`docs/PROJECT_COMPLETION_QA_REPORT.md`](docs/PROJECT_COMPLETION_QA_REPORT.md) — Full cross-layer QA matrix and verification evidence
+- [`analytics/python/README.md`](analytics/python/README.md) — Python ETL, quarantine rules, and API server setup
+- [`analytics/sql/README.md`](analytics/sql/README.md) — Oracle schema, composite FK design, and execution sequence
+- [`analytics/powerbi/POWERBI_DASHBOARD_SPEC.md`](analytics/powerbi/POWERBI_DASHBOARD_SPEC.md) — 6-page Power BI Star Schema, DAX, and visual specification

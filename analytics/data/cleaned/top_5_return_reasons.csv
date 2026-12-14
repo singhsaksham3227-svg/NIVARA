@@ -1,0 +1,6 @@
+rank,return_reason,return_event_count,total_units_returned,total_refund_amount_usd,share_of_return_events_pct,share_of_returned_units_pct
+1,Wrong Item Shipped,74,104,18395.08,16.55,15.45
+2,Missing Parts or Accessories,65,102,20551.64,14.54,15.16
+3,Defective Component,65,100,14980.36,14.54,14.86
+4,Incompatible with Existing Setup,69,96,16818.29,15.44,14.26
+5,Arrived Damaged,67,96,19193.72,14.99,14.26

@@ -1,0 +1,100 @@
+{
+  "pipeline": "NIVARA Retail Returns ETL v1.0",
+  "raw_input_hashes_sha256": {
+    "orders_raw.csv": "5f979707ca15a4f6b0b659fadf83733be9b06fcbb3d4138a7309164d4e06e937",
+    "order_items_raw.csv": "3a149234f2620c8a80730a97c23c02868a2fdb0bcc9148bd1b24ed996fbc02e4",
+    "returns_raw.csv": "3c4b2f772c7eb47f33f77f5f4afb79ae17ff97e2098186482d141a0e382cddde"
+  },
+  "raw_record_counts": {
+    "orders_raw": 2800,
+    "order_items_raw": 4946,
+    "returns_raw": 490
+  },
+  "cleaned_record_counts": {
+    "orders_cleaned": 2800,
+    "order_items_cleaned": 4946,
+    "returns_cleaned_valid": 447,
+    "merged_order_item_rows": 4946
+  },
+  "return_classification_breakdown": {
+    "VALID_RETURN": 447,
+    "ORPHAN_RETURN": 20,
+    "DUPLICATE_RETURN": 8,
+    "EXCESS_RETURN": 15,
+    "INVALID_RETURN": 0,
+    "total_reconciled": 490
+  },
+  "valid_return_subtypes": {
+    "valid_partial_returns": 191,
+    "valid_repeated_return_records": 56,
+    "valid_repeated_return_items": 27
+  },
+  "cleaning_counters": {
+    "whitespace_trimmed": 44,
+    "missing_value_detected": 37,
+    "date_format_standardized": 26,
+    "casing_normalized": 88,
+    "duplicate_returns_isolated": 8,
+    "invalid_returns_isolated": 0,
+    "orphan_returns_isolated": 20,
+    "excess_returns_isolated": 15,
+    "valid_returns_retained": 447
+  },
+  "cleaning_audit_log": [
+    {
+      "category": "whitespace_trimmed",
+      "action": "Trimmed whitespace in orders.customer_name",
+      "affected_rows": 44,
+      "details": ""
+    },
+    {
+      "category": "missing_value_detected",
+      "action": "Missing customer_email in orders (retained as empty for guest checkout)",
+      "affected_rows": 37,
+      "details": ""
+    },
+    {
+      "category": "date_format_standardized",
+      "action": "Converted non-ISO order_date values to YYYY-MM-DD",
+      "affected_rows": 26,
+      "details": ""
+    },
+    {
+      "category": "casing_normalized",
+      "action": "Normalized casing in orders.payment_method",
+      "affected_rows": 55,
+      "details": ""
+    },
+    {
+      "category": "casing_normalized",
+      "action": "Normalized casing in returns.return_reason",
+      "affected_rows": 33,
+      "details": ""
+    },
+    {
+      "category": "duplicate_returns_isolated",
+      "action": "Isolated duplicate return_id records",
+      "affected_rows": 8,
+      "details": ""
+    },
+    {
+      "category": "orphan_returns_isolated",
+      "action": "Isolated orphan return records",
+      "affected_rows": 20,
+      "details": ""
+    },
+    {
+      "category": "excess_returns_isolated",
+      "action": "Isolated excess return records",
+      "affected_rows": 15,
+      "details": ""
+    },
+    {
+      "category": "valid_returns_retained",
+      "action": "Retained valid return records",
+      "affected_rows": 447,
+      "details": ""
+    }
+  ],
+  "invalid_returns_records": []
+}

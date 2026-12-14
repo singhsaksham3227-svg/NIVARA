@@ -1,10 +1,10 @@
 // =============================================================================
-// Nivara Operations TopBar — "Precision Operations"
-// Clean, Restrained Operational Header with Compact AI Engine Telemetry
+// Nivara Operations TopBar — "Premium Light Enterprise Analytics"
+// Clean breadcrumb header, domain context pill, search & telemetry controls
 // =============================================================================
 
 import React from 'react';
-import { Search, Settings, RotateCcw } from 'lucide-react';
+import { Menu, Search, Settings, RotateCcw } from 'lucide-react';
 import { claimStore } from '../../services/claimStore';
 import {
   getRocketRideProviderType,
@@ -19,6 +19,7 @@ interface TopBarProps {
   searchQuery: string;
   onSelectClaim?: (claimId: string) => void;
   onOpenSettings?: () => void;
+  onToggleSidebar?: () => void;
 }
 
 export const TopBar: React.FC<TopBarProps> = ({
@@ -27,6 +28,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   searchQuery,
   onSelectClaim,
   onOpenSettings,
+  onToggleSidebar,
 }) => {
   const [claims, setClaims] = React.useState(claimStore.getClaims());
   const [providerType, setProviderType] = React.useState<ProviderType>(getRocketRideProviderType());
@@ -89,6 +91,11 @@ export const TopBar: React.FC<TopBarProps> = ({
           title: 'Reports & Advisories',
           subtitle: 'Official return authorizations and manufacturing technical bulletins.',
         };
+      case 'returns-analytics':
+        return {
+          title: 'Returns & Refunds',
+          subtitle: 'Monitor return performance, refund exposure and operational trends.',
+        };
     }
   };
 
@@ -106,46 +113,60 @@ export const TopBar: React.FC<TopBarProps> = ({
 
   return (
     <header className="app-topbar no-print">
-      {/* Left: Quiet Breadcrumb & Operations Context */}
-      <div className="topbar-left" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+      {/* Left: Drawer Trigger + Quiet Breadcrumb */}
+      <div className="topbar-left">
+        {onToggleSidebar && (
+          <button
+            type="button"
+            className="topbar-menu-btn"
+            onClick={onToggleSidebar}
+            aria-label="Toggle navigation menu"
+          >
+            <Menu size={16} />
+          </button>
+        )}
         <span className="small-label" style={{ color: 'var(--text-muted)', fontSize: '11px', letterSpacing: '0.06em' }}>
           NIVARA
         </span>
-        <span style={{ color: 'var(--border-strong)', fontSize: '12px' }}>/</span>
-        <span style={{ fontSize: '13px', fontWeight: 650, color: 'var(--text-primary)' }}>
+        <span style={{ color: 'var(--border-strong)', fontSize: '13px' }}>/</span>
+        <span style={{ fontSize: '13.5px', fontWeight: 600, color: 'var(--text-primary)' }}>
           {title}
         </span>
+        {currentRoute === 'returns-analytics' && (
+          <span className="badge badge-primary" style={{ fontSize: '10px', letterSpacing: '0.04em' }}>
+            RETAIL ANALYTICS
+          </span>
+        )}
       </div>
 
-      {/* Right: Search, AI Status, Settings */}
+      {/* Right: Search, AI Telemetry, Settings, Reset */}
       <div className="topbar-right">
-        {/* Search */}
-        <div style={{ position: 'relative', width: 220 }}>
+        <div className="topbar-search-wrap">
           <Search
             size={13}
             style={{
               position: 'absolute',
-              left: 9,
+              left: 10,
               top: '50%',
               transform: 'translateY(-50%)',
               color: 'var(--text-muted)',
+              pointerEvents: 'none',
             }}
           />
           <input
             type="text"
             className="form-input"
             style={{
-              paddingLeft: '28px',
+              paddingLeft: '30px',
               height: '32px',
-              fontSize: '12px',
-              backgroundColor: 'var(--surface-subtle)',
+              fontSize: '12.5px',
+              backgroundColor: 'var(--surface-hover)',
             }}
             placeholder="Search claims, serials..."
             value={searchQuery}
             onChange={(e) => onSearch(e.target.value)}
           />
 
-          {/* Quick Search Results Dropdown */}
           {searchQuery.trim().length > 1 && matchingClaims.length > 0 && (
             <div
               style={{
@@ -153,11 +174,11 @@ export const TopBar: React.FC<TopBarProps> = ({
                 top: '100%',
                 left: 0,
                 right: 0,
-                backgroundColor: '#FFFFFF',
+                backgroundColor: 'var(--surface)',
                 border: '1px solid var(--border)',
-                borderRadius: '6px',
+                borderRadius: '8px',
                 boxShadow: 'var(--shadow-md)',
-                marginTop: '4px',
+                marginTop: '6px',
                 zIndex: 40,
                 maxHeight: '220px',
                 overflowY: 'auto',
@@ -171,12 +192,12 @@ export const TopBar: React.FC<TopBarProps> = ({
                     onSearch('');
                   }}
                   style={{
-                    padding: '8px 12px',
+                    padding: '9px 12px',
                     borderBottom: '1px solid var(--border)',
                     cursor: 'pointer',
                     fontSize: '12px',
                   }}
-                  onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--surface-subtle)')}
+                  onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--surface-hover)')}
                   onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 600 }}>
@@ -192,56 +213,53 @@ export const TopBar: React.FC<TopBarProps> = ({
           )}
         </div>
 
-        {/* Compact AI Status Item */}
-        <div
+        {/* AI Engine Pill */}
+        <button
+          type="button"
           onClick={onOpenSettings}
           className="ai-status-pill"
           style={{ cursor: onOpenSettings ? 'pointer' : 'default' }}
-          title="Click to configure AI Engine settings"
+          title="Configure AI Engine settings"
         >
-          <span style={{ fontSize: '11px', fontWeight: 600, color: 'var(--text-muted)', letterSpacing: '0.03em' }}>
+          <span
+            className={`ai-status-indicator ${
+              providerType === 'real' ? (aiConfigured ? 'connected' : 'offline') : ''
+            }`}
+            style={providerType !== 'real' ? { backgroundColor: 'var(--primary)' } : undefined}
+          />
+          <span className="topbar-ai-label" style={{ fontSize: '11px', fontWeight: 600, color: 'var(--text-muted)' }}>
             AI ENGINE
           </span>
-          {providerType === 'real' ? (
-            aiConfigured ? (
-              <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: 'var(--text-primary)', fontWeight: 500 }}>
-                <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--success)' }} />
-                <span>Connected</span>
-              </div>
-            ) : (
-              <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: 'var(--text-muted)' }}>
-                <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--text-disabled)' }} />
-                <span>Not configured</span>
-              </div>
-            )
-          ) : (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: 'var(--text-secondary)' }}>
-              <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--primary)' }} />
-              <span>Development mode</span>
-            </div>
-          )}
-        </div>
+          <span style={{ color: 'var(--text-primary)', fontWeight: 500 }}>
+            {providerType === 'real'
+              ? aiConfigured
+                ? 'Connected'
+                : 'Not configured'
+              : 'Development mode'}
+          </span>
+        </button>
 
-        {/* Settings Action */}
         {onOpenSettings && (
           <button
+            type="button"
             className="btn btn-secondary btn-sm"
             style={{ padding: '6px 8px', height: '32px' }}
             onClick={onOpenSettings}
             title="Configure AI Engine"
+            aria-label="Configure AI Engine"
           >
             <Settings size={13} />
           </button>
         )}
 
-        {/* Subtle Reset Action */}
         <button
+          type="button"
           className="btn btn-secondary btn-sm"
-          style={{ padding: '6px 10px', height: '32px', fontSize: '11px', color: 'var(--text-muted)' }}
+          style={{ padding: '6px 10px', height: '32px', fontSize: '12px', color: 'var(--text-secondary)' }}
           onClick={() => claimStore.resetToDefaults()}
-          title="Reset database to baseline realistic seed dataset"
+          title="Reset claims dataset to baseline seed"
         >
-          <RotateCcw size={11} />
+          <RotateCcw size={12} />
           <span>Reset</span>
         </button>
       </div>
